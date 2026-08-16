@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX RENT — Премиальный автопрокат</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #0b0f17;
+            color: #f8fafc;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Навигация */
+        header {
+            background: rgba(11, 15, 23, 0.95);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: #38bdf8;
+            text-decoration: none;
+            letter-spacing: 1.5px;
+        }
+
+        .logo span {
+            color: #ffffff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: #ffffff;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Герой-секционный баннер */
+        .hero {
+            padding: 180px 20px 100px;
+            text-align: center;
+            background: radial-gradient(circle at center, #1e293b 0%, #0b0f17 100%);
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Автопарк */
+        .fleet-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #ffffff;
+        }
+
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background: #161e2e;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #243147;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-6px);
+            border-color: #38bdf8;
+        }
+
+        .car-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .car-info {
+            padding: 24px;
+        }
+
+        .car-title {
+            font-size: 22px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .car-specs {
+            display: flex;
+            gap: 12px;
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .car-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #243147;
+        }
+
+        .price-num {
+            font-size: 22px;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        /* Преимущества */
+        .features {
+            background: #111827;
+            padding: 80px 20px;
+            border-top: 1px solid #1e293b;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #161e2e;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #243147;
+        }
+
+        .feature-card h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .feature-card p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        /* Подвал */
+        footer {
+            background: #070a0f;
+            padding: 40px 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #161e2e;
+            padding: 35px;
+            border-radius: 16px;
+            max-width: 420px;
+            width: 90%;
+            border: 1px solid #38bdf8;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            color: #ffffff;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #243147;
+            background: #0b0f17;
+            color: #ffffff;
+            font-size: 15px;
+        }
+
+        .modal-content input:focus {
+            outline: none;
+            border-color: #38bdf8;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .close-btn {
+            background: #334155;
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .close-btn:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">APEX <span>RENT</span></a>
+            <ul class="nav-links">
+                <li><a href="#fleet">Автопарк</a></li>
+                <li><a href="#features">Преимущества</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+            <button class="btn-primary" onclick="openModal('Заявка на бронирование')">Забронировать</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Премиальный автопрокат APEX</h1>
+        <p>Аренда спорткаров и авто бизнес-класса без залога. Быстрая подача в любую точку города за 30 минут.</p>
+        <a href="#fleet"><button class="btn-primary">Выбрать автомобиль</button></a>
+    </section>
+
+    <section class="fleet-section" id="fleet">
+        <h2 class="section-title">Наш автопарк</h2>
+        <div class="fleet-grid">
+            
+            <div class="car-card">
+                <img class="car-img" src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80" alt="Porsche 911">
+                <div class="car-info">
+                    <h3 class="car-title">Porsche 911 Carrera</h3>
+                    <div class="car-specs">
+                        <span>3.0L Turbo</span>
+                        <span>•</span>
+                        <span>385 л.с.</span>
+                        <span>•</span>
+                        <span>2023 г.</span>
+                    </div>
+                    <div class="car-price">
+                        <span class="price-num">35 000 ₽ /сут</span>
+                        <button class="btn-primary" onclick="openModal('Porsche 911 Carrera')">Арендовать</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <img class="car-img" src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80" alt="BMW M5">
+                <div class="car-info">
+                    <h3 class="car-title">BMW M5 Competition</h3>
+                    <div class="car-specs">
+                        <span>4.4L V8</span>
+                        <span>•</span>
+                        <span>625 л.с.</span>
+                        <span>•</span>
+                        <span>2022 г.</span>
+                    </div>
+                    <div class="car-price">
+                        <span class="price-num">28 000 ₽ /сут</span>
+                        <button class="btn-primary" onclick="openModal('BMW M5 Competition')">Арендовать</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <img class="car-img" src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80" alt="Mercedes AMG GT">
+                <div class="car-info">
+                    <h3 class="car-title">Mercedes AMG GT</h3>
+                    <div class="car-specs">
+                        <span>4.0L V8</span>
+                        <span>•</span>
+                        <span>530 л.с.</span>
+                        <span>•</span>
+                        <span>2023 г.</span>
+                    </div>
+                    <div class="car-price">
+                        <span class="price-num">32 000 ₽ /сут</span>
+                        <button class="btn-primary" onclick="openModal('Mercedes AMG GT')">Арендовать</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2 class="section-title">Почему APEX RENT?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Подача за 30 минут</h3>
+                <p>Доставим чистый и заправленный автомобиль к вашему дому, офису или в аэропорт.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Полное КАСКО</h3>
+                <p>Все автомобили застрахованы без франшизы. Никаких скрытых платежей и залогов.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Без лимита пробега</h3>
+                <p>Путешествуйте без ограничений по километражу по всему региону.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <p>© 2026 APEX RENT. Все права защищены.</p>
+        <p>Телефон: +7 (999) 000-00-00 | Email: info@apexrent.ru</p>
+    </footer>
+
+    <!-- Модальное окно бронирования -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Забронировать авто</h3>
+            <form onsubmit="submitBooking(event)">
+                <input type="text" id="user-name" placeholder="Ваше имя" required>
+                <input type="tel" id="user-phone" placeholder="Номер телефона" required>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary" style="flex: 2;">Отправить</button>
+                    <button type="button" class="close-btn" onclick="closeModal()">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal(carName) {
+            document.getElementById('modal-title').innerText = 'Бронь: ' + carName;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function submitBooking(event) {
+            event.preventDefault();
+            const name = document.getElementById('user-name').value;
+            alert('Спасибо, ' + name + '! Заявка принята. Менеджер APEX RENT свяжется с вами.');
+            closeModal();
+            document.getElementById('user-name').value = '';
+            document.getElementById('user-phone').value = '';
+        }
+
+        // Закрытие модального окна при клике вне его области
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
